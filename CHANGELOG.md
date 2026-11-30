@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.9 — Functionality, compatibility and configuration
+
+- Fixed standard chisels for all five equipment metals by removing the unnecessary custom tier override.
+- Retained ChiselTools localization, True Chisels, all-metal broken-tool recovery, titanium anvil bridge and Combat Overhaul Fork armor definitions.
+- Added optional Config Lib 1.13.2 / VSImGui 1.2.7 configuration editor, with section-level save and discard, existing JSON persistence, privilege-checked server edits and validation.
+- Gameplay changes require restart; client visual changes require reconnect/restart. No new required dependencies.
+- Build verified: zero errors, zero warnings, six automated test groups passed.
+- Runtime verification remains outstanding for the configuration editor, repair across all metals and Combat Overhaul armor. Original Combat Overhaul and the reported world settings crash are not confirmed fixes.
+
 ## 1.0.0 — Initial public release
 
 Consolidates 0.9.8 RC1 and its tested asset hotfixes.
