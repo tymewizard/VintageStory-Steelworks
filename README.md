@@ -2,7 +2,7 @@
 
 Advanced metallurgy and equipment progression for Vintage Story 1.22.7.
 
-**Version:** 1.0.1 test candidate | **Author:** tymewizard | **Required mod:** [Expanded Matter 3.8.3](https://mods.vintagestory.at/em)
+**Version:** 1.0.9 | **Author:** tymewizard | **Required mod:** [Expanded Matter 3.8.3](https://mods.vintagestory.at/em)
 
 Steelworks adds a coke-fired, tiered multiblock furnace for producing blister steel, nickel steel, stainless steel, chrome steel and titanium. It extends native metalworking with specialty equipment, alloy-specific textures and configurable server balance.
 
@@ -22,8 +22,8 @@ Steelworks adds a coke-fired, tiered multiblock furnace for producing blister st
 |---|---:|---:|---:|
 | Blister steel | 1 | 1450°C | 8 |
 | Nickel steel | 2 | 1550°C | 12 |
-| Stainless steel | 2 | 1600°C | 16 |
-| Chrome steel | 2 | 1650°C | 20 |
+| Stainless steel | 3 | 1800°C | 18 |
+| Chrome steel | 2 | 1625°C | 18 |
 | Titanium | 3 | 1750°C | 24 |
 
 Tier limits are 1500/1650/1800°C by default. Titanium requires a protected chamber. Processing time excludes heating and cooling. Blister steel requires normal downstream refining. Titanium refining is a simplified gameplay process.
@@ -35,6 +35,10 @@ Install Expanded Matter 3.8.3 and the Steelworks release ZIP in the Mods directo
 ## Configuration
 
 `ModConfig/Steelworks.json` controls furnace temperatures, batch duration, fuel, draft, heating/cooling, wear, quench risk and selected per-metal equipment scales. `ModConfig/SteelworksClient.json` controls renderer distance, glow, progress and timer displays. Default equipment scales of 1.0 preserve shipped balance. Restart/reconnect after edits. Existing item durability and heat-treatment history are not migrated.
+
+### Optional in-game configuration
+
+Install Config Lib 1.13.2 and VSImGui 1.2.7 separately to access the Steelworks configuration editor. Existing JSON files remain authoritative. Server edits require the `controlserver` privilege and take effect after restart; client visual edits apply after reconnect/restart. Neither integration is required.
 
 ## Optional mods
 
@@ -48,15 +52,13 @@ Install .NET 10 SDK and Vintage Story 1.22.7. From the repository root:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\BUILD_WINDOWS.ps1
 ```
 
-Use `-GameDirectory` for a nonstandard installation. The script runs core tests and builds the native DLL against local game assemblies; no game DLLs are distributed. Outputs in Downloads: `Steelworks_1.0.1_VS1.22.7.zip` and `Steelworks_1.0.1_BUILD_RESULTS.zip`. Generated assets are included; do not rerun historical generators for a normal build. Optional build switches are documented in DEVELOPMENT_HISTORY.md; removing variants from an existing world is unsafe without migration.
+Use `-GameDirectory` for a nonstandard installation. The script runs core tests and builds the native DLL against local game assemblies; no game DLLs are distributed. Outputs in Downloads: `Steelworks_1.0.9_VS1.22.7.zip` and `Steelworks_1.0.9_BUILD_RESULTS.zip`. Generated assets are included; do not rerun historical generators for a normal build. Optional build switches are documented in DEVELOPMENT_HISTORY.md; removing variants from an existing world is unsafe without migration.
 
 ## Testing and issues
 
-The RC1 core/native build passed with zero warnings/errors and four core test groups passed. The six consolidated hotfix checks were marked passed by the tester. Version 1.0.0 preserves that compiled DLL and content except for public metadata. Full dedicated-server, clean dependency-only, config synchronization and optional-mod gameplay testing remain outstanding. See TEST_CHECKLIST.md and CHANGELOG.md.
+Version 1.0.9 compiled with zero errors and warnings; all six automated test groups passed. Standard alloy chisels, True Chisels, anvils and titanium bit repair were reported working. The new configuration editor and Combat Overhaul armor still require runtime verification. Original Combat Overhaul compatibility and the reported world settings crash are not confirmed fixes. See CHANGELOG.md.
 
 When reporting a bug, include game version, Steelworks version, optional mod versions, reproduction steps and relevant client/server logs (redact private information).
 
 Historical audit and design files are retained for development reference; shipped assets and source are authoritative. Historical design values may differ from current balance.
 
-## 1.0.1 test candidate
-See CHANGELOG_1.0.1_TEST_CANDIDATE.md and TEST_1.0.1.md. Previous build results do not validate this candidate.
