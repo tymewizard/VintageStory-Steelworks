@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.10 — Stability hotfix
+
+- Fixed a crash opening singleplayer world modification settings caused by legacy server configuration synchronization data.
+- Replaced raw JSON synchronization with a Base64-encoded payload under a versioned key and added cleanup of the legacy key on world load.
+- Updated configuration readers, including quenching and the optional configuration editor.
+- Preserved existing server settings, gameplay assets and optional integrations.
+- Verified release compilation with zero errors and zero warnings; all seven automated test groups passed.
+- Gameplay validation passed: existing world load, save and exit, world modification settings, configuration editor and retained server settings.
+
+**Upgrade:** Back up your world, install 1.0.10, load the world normally, then save and exit before opening world modification settings. No new mandatory dependencies.
+
 ## 1.0.9 — Functionality, compatibility and configuration
 
 - Fixed standard chisels for all five equipment metals by removing the unnecessary custom tier override.
